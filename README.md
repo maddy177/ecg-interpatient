@@ -33,4 +33,8 @@ Fold accuracy of the final method: 0.86 to 0.97. Shape-only CNN ranged from 0.37
 - S, F and Q beats remain hard; F and Q have too few examples to learn.
 - Relative-beat normalisation uses the patient's whole recording (offline). A real-time version needs a rolling window.
 - One database, one lead, 47 patients. No external validation yet.
+-  Patient-relative normalisation assumes most of a patient's beats are normal for that patient. It fails on
+  patient 232, where 78% of beats are S: 178 of 1,382 S beats were caught there, versus roughly two thirds
+  elsewhere. A rolling window or robust alternative is future work.
+- Test S-class recall is dominated by that single patient (75% of all test S beats).
 - Not for clinical use.
