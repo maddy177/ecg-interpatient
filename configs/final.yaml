@@ -1,0 +1,19 @@
+# One experiment = one config file. Copy it to try different settings.
+seed: 42
+
+data:
+  data_dir: /kaggle/temp/mitdb      # temporary storage on Kaggle, not saved with the notebook
+
+model:
+  channels: [16, 32, 64]
+  dropout: 0.3
+
+train:
+  epochs: 8                         # fixed on purpose: we never pick an epoch using held-out patients
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.0001
+  seeds: [0, 1, 2]                  # the final model is trained once per seed
+
+cv:
+  n_splits: 5                       # patient-wise cross-validation folds
